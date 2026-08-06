@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeatureOS — Stop explaining your project to AI</title>
+<meta name="description" content="Design a feature once, on screen. Download one file. Paste it into Claude Code — it reads your project and builds it. Works with any stack. We never see your code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="fo-skip-link" href="#main">Skip to content</a>
+
+<!-- ══════════════ 1 · HEADER ══════════════ -->
+<header class="fo-header" id="header">
+  <div class="fo-container fo-header__inner">
+
+    <a class="fo-logo" href="/" aria-label="FeatureOS — home">
+      <svg class="fo-logo__mark" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M8.5 9.5h11M8.5 14h7M8.5 18.5h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="fo-logo__word">FeatureOS</span>
+    </a>
+
+    <nav class="fo-nav fo-u-desktop-only" aria-label="Primary">
+      <a class="fo-nav__link" href="#library">Library</a>
+
+      <div class="fo-nav-panel" data-panel>
+        <button class="fo-nav__link fo-nav-panel__trigger" type="button" aria-expanded="false" aria-controls="panel-product">
+          Product
+          <svg class="fo-nav-panel__chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="fo-nav-panel__panel" id="panel-product" role="group" aria-label="Product">
+          <div class="fo-nav-panel__grid">
+            <a class="fo-nav-panel__item" href="#library">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span><strong>The Library</strong><em>200 ready feature blueprints</em></span>
+            </a>
+            <a class="fo-nav-panel__item" href="#studio">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v14H3z M3 9h18 M8 9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span><strong>The Studio</strong><em>Edit before any code exists</em></span>
+            </a>
+            <a class="fo-nav-panel__item" href="#thefile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span><strong>The File</strong><em>What FeatureOS actually hands you</em></span>
+            </a>
+            <a class="fo-nav-panel__item" href="#stack">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span><strong>Stack support</strong><em>Every mapping we ship</em></span>
+            </a>
+          </div>
+          <a class="fo-nav-panel__promo" href="#" data-modal-open="file-modal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 13h6 M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            See a real example file
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <a class="fo-nav__link" href="#stack">Docs</a>
+      <a class="fo-nav__link" href="#economics">Pricing</a>
+    </nav>
+
+    <div class="fo-header__actions fo-u-desktop-only">
+      <a class="fo-btn fo-btn--ghost fo-header__login" href="#">Log in</a>
+      <a class="fo-btn fo-btn--primary" href="#cta">
+        <span class="fo-btn__label">Start free</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+
+    <button class="fo-burger fo-u-mobile-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-burger>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="fo-drawer" id="drawer" data-drawer hidden>
+  <nav class="fo-drawer__inner" aria-label="Mobile">
+    <a href="#library">Library</a>
+    <a href="#studio">The Studio</a>
+    <a href="#thefile">The File</a>
+    <a href="#stack">Supported stacks</a>
+    <a href="#economics">Pricing</a>
+    <hr>
+    <a href="#">Log in</a>
+    <a class="fo-btn fo-btn--primary" href="#cta">
+      <span class="fo-btn__label">Start free</span>
+      <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </a>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- ══════════════ 2 · HERO ══════════════ -->
+<section class="fo-hero" aria-labelledby="hero-title">
+  <div class="fo-hero__grid" aria-hidden="true"></div>
+  <div class="fo-container fo-hero__inner">
+
+    <div class="fo-hero__copy">
+      <p class="fo-chip fo-chip--hero fo-reveal">Works with Claude Code, Cursor &amp; any coding AI</p>
+
+      <h1 class="fo-display-l fo-reveal" id="hero-title" data-delay="1">
+        Stop explaining your project <span class="fo-accent">to AI.</span>
+      </h1>
+
+      <p class="fo-lead fo-hero__sub fo-reveal" data-delay="2">
+        Design the feature once, on screen. Download one file. Paste it into Claude Code — it reads your project and builds it.
+      </p>
+
+      <div class="fo-hero__actions fo-reveal" data-delay="3">
+        <a class="fo-btn fo-btn--primary fo-btn--raised" href="#library">
+          <span class="fo-btn__label">Browse 200 blueprints</span>
+          <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <button class="fo-btn fo-btn--ghost fo-btn--on-dark" type="button" data-modal-open="file-modal">See an example file</button>
+      </div>
+
+      <ul class="fo-hero__assure fo-reveal" data-delay="4">
+        <li>No signup to browse</li>
+        <li>Works with any stack</li>
+        <li>We never see your code</li>
+      </ul>
+    </div>
+
+    <div class="fo-hero__visual fo-reveal" data-delay="2">
+      <div class="fo-file-panel fo-file-panel--hero" data-filescroll role="img"
+           aria-label="Preview of AI_Implementation.md — the file FeatureOS produces">
+        <div class="fo-file-panel__bar">
+          <span class="fo-file-panel__dot"></span><span class="fo-file-panel__dot"></span><span class="fo-file-panel__dot"></span>
+          <span class="fo-file-panel__name">AI_Implementation.md</span>
+        </div>
+        <div class="fo-file-panel__scroll"><pre class="fo-file-panel__body"><span class="fo-sec">## 0. How to use this file</span>
+
+You are a coding agent working inside a project
+you have not seen before. This file describes a
+feature completely, but it does not know this
+project. Your job is to find out how it works,
+then fit the feature into it.
+
+<span class="fo-cmt">Do these in order. Do not skip step 1.</span>
+
+<span class="fo-sec">## 1. Analyse the project first</span>
+
+| Find out            | Where to look          |
+| Framework           | package.json           |
+| Language            | tsconfig.json          |
+| Database and ORM    | schema.prisma, drizzle |
+| Existing components | components/ui, src/    |
+| Auth                | next-auth, Clerk, …    |
+
+<span class="fo-cmt">Then stop and tell the user what you found.</span>
+
+<span class="fo-sec">## 2. What you are building</span>
+
+A checkout page that takes a payment, stores the
+result, and handles success, failure and webhook
+confirmation.
+
+<span class="fo-sec">## 3. Do not touch</span>
+
+- The auth setup and session helper
+- Any middleware file
+- Existing database migrations
+- The root layout or app shell
+
+<span class="fo-sec">## 4. Reuse, do not recreate</span>
+
+Button · Input · Card · Form · Alert
+The database client. The auth helper.
+
+<span class="fo-sec">## 5. Data</span>
+
+Add one Payment table:
+id · orderId · amount · status · createdAt
+
+<span class="fo-cmt">amount is an integer in the smallest unit.</span></pre></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ 3 · TRUST BAR ══════════════ -->
+<section class="fo-section fo-section--tight fo-trust" aria-labelledby="trust-title">
+  <div class="fo-container">
+    <div class="fo-trust__head fo-reveal">
+      <svg class="fo-trust__shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4L15.8 9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2 class="fo-heading" id="trust-title">
+        <span class="fo-accent"><span data-count-to="12400">12,400</span></span> files run in real projects.
+        <span class="fo-accent">94%</span> built clean.
+      </h2>
+      <p class="fo-small fo-muted">Every number on this page comes from someone answering “did it work?” after they ran it.</p>
+    </div>
+  </div>
+
+  <div class="fo-ticker" data-carousel="ticker" aria-roledescription="carousel" aria-label="Recent outcomes">
+    <div class="fo-ticker__viewport">
+      <ul class="fo-ticker__track" data-track>
+        <li class="fo-ticker__slide"><article class="fo-outcome">
+          <span class="fo-chip fo-chip--status">Worked</span>
+          <h3 class="fo-title">Razorpay checkout</h3>
+          <p class="fo-mono fo-outcome__stack">Next.js · Prisma</p>
+          <p class="fo-small">“Six files, zero manual fixes.”</p>
+        </article></li>
+        <li class="fo-ticker__slide"><article class="fo-outcome">
+          <span class="fo-chip fo-chip--status">Worked</span>
+          <h3 class="fo-title">Login + OTP</h3>
+          <p class="fo-mono fo-outcome__stack">Vite · Drizzle</p>
+          <p class="fo-small">“Nothing to fix. First run.”</p>
+        </article></li>
+        <li class="fo-ticker__slide"><article class="fo-outcome">
+          <span class="fo-chip fo-chip--new">Needed fixes</span>
+          <h3 class="fo-title">Report builder</h3>
+          <p class="fo-mono fo-outcome__stack">NestJS · raw SQL</p>
+          <p class="fo-small">“Two imports to correct, otherwise clean.”</p>
+        </article></li>
+        <li class="fo-ticker__slide"><article class="fo-outcome">
+          <span class="fo-chip fo-chip--status">Worked</span>
+          <h3 class="fo-title">Admin table with filters</h3>
+          <p class="fo-mono fo-outcome__stack">Nuxt · Prisma</p>
+          <p class="fo-small">“Matched our existing components.”</p>
+        </article></li>
+        <li class="fo-ticker__slide"><article class="fo-outcome">
+          <span class="fo-chip fo-chip--status">Worked</span>
+          <h3 class="fo-title">File upload to S3</h3>
+          <p class="fo-mono fo-outcome__stack">Express · Mongoose</p>
+          <p class="fo-small">“Handled the retry case I forgot.”</p>
+        </article></li>
+      </ul>
+    </div>
+    <button class="fo-ticker__pause" type="button" data-pause aria-label="Pause outcome ticker">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════ 4 · BEFORE / AFTER ══════════════ -->
+<section class="fo-section fo-section--sky" id="problem" aria-labelledby="problem-title">
+  <div class="fo-container">
+    <header class="fo-section-head fo-reveal">
+      <p class="fo-eyebrow">03 · The problem</p>
+      <h2 class="fo-display-m" id="problem-title">You type the same paragraph <span class="fo-accent">every single time.</span></h2>
+      <p class="fo-lead">And it still forgets the webhook, the retry, and the edge case you only think of after it ships.</p>
+    </header>
+
+    <div class="fo-compare">
+      <div class="fo-compare__bad fo-reveal">
+        <p class="fo-eyebrow fo-eyebrow--bad">Typing it in chat</p>
+        <ul class="fo-benefits fo-benefits--negative">
+          <li>You describe what you remember — the happy path</li>
+          <li>Validation? Usually skipped</li>
+          <li>Security? Next sprint</li>
+          <li>Edge cases? After it ships</li>
+          <li>It quietly rewrites your auth file</li>
+          <li>“Done” means the AI said so</li>
+        </ul>
+        <p class="fo-compare__foot">~40 words you retype every single time</p>
+      </div>
+
+      <div class="fo-notch-card fo-notch-card--sky fo-compare__good fo-reveal" data-delay="1">
+        <p class="fo-eyebrow">A FeatureOS file</p>
+        <ul class="fo-benefits fo-benefits--positive">
+          <li>Every screen, field and endpoint, filled in</li>
+          <li>Validation for every field</li>
+          <li>Security rules, per endpoint</li>
+          <li>Edge cases, written down</li>
+          <li>A do-not-touch list it must obey</li>
+          <li>Checks that prove it actually worked</li>
+        </ul>
+        <p class="fo-compare__foot fo-compare__foot--good">300+ lines. Written once.</p>
+      </div>
+    </div>
+
+    <div class="fo-center fo-reveal">
+      <a class="fo-btn fo-btn--secondary" href="#thefile">
+        <span class="fo-btn__label">See what’s in a file</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 5 · MANIFESTO ══════════════ -->
+<section class="fo-section fo-manifesto">
+  <div class="fo-container">
+    <div class="fo-section-head fo-section-head--center fo-reveal">
+      <h2 class="fo-display-m">Design it once. <span class="fo-accent">Run it anywhere.</span> Improve it forever.</h2>
+      <p class="fo-lead">FeatureOS is not a code generator and not a prompt library. It is a spec compiler: you describe a feature once, and it compiles into one file any coding AI can execute in any project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 6 · PILLAR 1 — LIBRARY ══════════════ -->
+<section class="fo-section" id="library" aria-labelledby="library-title">
+  <div class="fo-container fo-split">
+    <div class="fo-reveal">
+      <p class="fo-eyebrow">05 · Pillar one</p>
+      <h2 class="fo-display-m" id="library-title">Somebody <span class="fo-accent">already built it.</span></h2>
+      <p class="fo-lead">200 feature blueprints, each one already run in real projects. Fork one, change what you need, export. You are never starting from a blank prompt.</p>
+
+      <div class="fo-chips">
+        <span class="fo-chip fo-chip--stack">Auth</span>
+        <span class="fo-chip fo-chip--stack">Payments</span>
+        <span class="fo-chip fo-chip--stack">Dashboards</span>
+        <span class="fo-chip fo-chip--stack">CRUD</span>
+        <span class="fo-chip fo-chip--stack">Uploads</span>
+        <span class="fo-chip fo-chip--stack">Notifications</span>
+        <span class="fo-chip fo-chip--stack">+19 more</span>
+      </div>
+
+      <p class="fo-small fo-muted fo-note">Ranked by whether the generated code actually built and passed tests — not by downloads.</p>
+
+      <a class="fo-btn fo-btn--primary" href="#blueprints">
+        <span class="fo-btn__label">Open the library</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+
+    <div class="fo-stack fo-stack--cards">
+      <article class="fo-blueprint-card fo-reveal">
+        <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Payments</span><span class="fo-blueprint-card__meta">v7 · 2d ago</span></div>
+        <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#blueprints">Razorpay checkout</a></h3>
+        <p class="fo-blueprint-card__rate"><span class="fo-mono">94%</span> worked · <span class="fo-mono">61</span> projects</p>
+        <div class="fo-blueprint-card__bar"><span style="--pct:94%"></span></div>
+      </article>
+      <article class="fo-blueprint-card fo-reveal" data-delay="1">
+        <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Auth</span><span class="fo-blueprint-card__meta">v12 · 1w ago</span></div>
+        <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#blueprints">Login + OTP</a></h3>
+        <p class="fo-blueprint-card__rate"><span class="fo-mono">97%</span> worked · <span class="fo-mono">340</span> projects</p>
+        <div class="fo-blueprint-card__bar"><span style="--pct:97%"></span></div>
+      </article>
+      <article class="fo-blueprint-card fo-reveal" data-delay="2">
+        <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Admin</span><span class="fo-blueprint-card__meta">v4 · 3d ago</span></div>
+        <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#blueprints">Admin table with filters</a></h3>
+        <p class="fo-blueprint-card__rate"><span class="fo-mono">92%</span> worked · <span class="fo-mono">128</span> projects</p>
+        <div class="fo-blueprint-card__bar"><span style="--pct:92%"></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 7 · PILLAR 2 — STUDIO ══════════════ -->
+<section class="fo-section fo-section--sky100" id="studio" aria-labelledby="studio-title">
+  <div class="fo-container fo-split fo-split--reverse">
+
+    <div class="fo-notch-card fo-wire fo-reveal">
+      <div class="fo-wire__app">
+        <div class="fo-wire__tabs"><span class="is-on">Prototype</span><span>Data &amp; Logic</span><span>Versions</span><span>Export</span></div>
+        <div class="fo-wire__body">
+          <div class="fo-wire__rail">
+            <span>▾ Checkout</span><span class="ind">Order summary</span><span class="ind is-sel">Payment form</span><span class="ind">Confirm</span><span>▸ Success</span>
+          </div>
+          <div class="fo-wire__canvas">
+            <div class="fo-wire__title">Checkout — Order #1042</div>
+            <div class="fo-wire__field"></div>
+            <div class="fo-wire__row"><span class="fo-wire__field"></span><span class="fo-wire__field"></span></div>
+            <div class="fo-wire__field"></div>
+            <div class="fo-wire__total">Total ₹2,832</div>
+            <div class="fo-wire__cta">Pay now</div>
+          </div>
+          <div class="fo-wire__props">
+            <span class="lbl">PROPERTIES</span><span class="p"></span><span class="p"></span>
+            <span class="lbl">THEME</span><span class="p"></span><span class="p"></span>
+          </div>
+        </div>
+      </div>
+      <div class="fo-wire__chat">
+        <p class="fo-mono">“add UPI above the card fields”</p>
+        <p class="fo-mono fo-wire__chat-out">applied · 9 lines changed · undo</p>
+      </div>
+    </div>
+
+    <div class="fo-reveal" data-delay="1">
+      <p class="fo-eyebrow">06 · Pillar two</p>
+      <h2 class="fo-display-m" id="studio-title">Fix it <span class="fo-accent">before it exists.</span></h2>
+      <p class="fo-lead">A live prototype in the browser. Change colours, add sections, edit database fields — or just type what you want. No code exists yet, so every change is instant and costs almost nothing.</p>
+      <ul class="fo-benefits fo-benefits--positive fo-mt">
+        <li>Click any element to edit it</li>
+        <li>A Data &amp; Logic tab for tables, endpoints and rules</li>
+        <li>Plain-language editing: “add UPI above the card fields”</li>
+        <li>Full version history — restore anything, lose nothing</li>
+      </ul>
+      <a class="fo-btn fo-btn--secondary fo-mt" href="#cta">
+        <span class="fo-btn__label">Try the studio</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 8 · PILLAR 3 — THE FILE (dark) ══════════════ -->
+<section class="fo-section fo-section--dark" id="thefile" aria-labelledby="file-title">
+  <div class="fo-container">
+    <header class="fo-section-head fo-section-head--center fo-reveal">
+      <p class="fo-eyebrow fo-eyebrow--dark">07 · Pillar three</p>
+      <h2 class="fo-display-m" id="file-title">The first thing the file says is: <span class="fo-accent fo-accent--dark">don’t write any code yet.</span></h2>
+    </header>
+
+    <div class="fo-file-panel fo-file-panel--inline fo-reveal" data-delay="1" role="img"
+         aria-label="Section one of the file: a checklist telling the agent to detect the framework, database, components and auth, then report back before writing code">
+      <div class="fo-file-panel__bar">
+        <span class="fo-file-panel__dot"></span><span class="fo-file-panel__dot"></span><span class="fo-file-panel__dot"></span>
+        <span class="fo-file-panel__name">AI_Implementation.md</span>
+      </div>
+      <pre class="fo-file-panel__body"><span class="fo-sec">## 1. Analyse the project first</span>
+
+Find each of these and note the answer.
+
+| Find out            | Where to look                          |
+|---------------------|----------------------------------------|
+| Framework           | package.json dependencies              |
+| Language            | Is there a tsconfig.json?              |
+| Package manager     | Which lockfile exists                  |
+| Routing style       | app/ folder, pages/, or a server file  |
+| Database and ORM    | schema.prisma, drizzle.config, …       |
+| Styling             | tailwind.config, CSS modules, …        |
+| Existing components | components/ui, components, src/        |
+| Auth                | next-auth, Clerk, a custom helper      |
+
+<span class="fo-cmt">Then stop and tell the user, in about six lines:</span>
+
+<span class="fo-cmt">&gt; I found: [framework], [language], [database],</span>
+<span class="fo-cmt">&gt; [styling], [auth]. Code lives in [folder].</span>
+<span class="fo-cmt">&gt; You already have: [components].</span>
+<span class="fo-cmt">&gt; I will follow these conventions. Building now.</span></pre>
+    </div>
+
+    <p class="fo-lead fo-center-text fo-file-note fo-reveal" data-delay="2">
+      Most AI failures are not wrong code. They are correct code in the wrong place. So the file makes the AI look, and say what it saw, before it touches anything.
+    </p>
+
+    <div class="fo-center fo-reveal" data-delay="3">
+      <button class="fo-btn fo-btn--light" type="button" data-modal-open="file-modal">
+        <span class="fo-btn__label">Read a full example</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 9 · WHO IT'S FOR ══════════════ -->
+<section class="fo-section" id="who" aria-labelledby="who-title">
+  <div class="fo-container">
+    <header class="fo-section-head fo-section-head--center fo-reveal">
+      <p class="fo-eyebrow">08 · Who it’s for</p>
+      <h2 class="fo-display-m" id="who-title">Built for anyone who ships features <span class="fo-accent">with AI.</span></h2>
+    </header>
+
+    <div class="fo-grid fo-grid--4">
+      <article class="fo-icon-card fo-reveal">
+        <svg class="fo-icon-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M4 21c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="fo-icon-card__body">
+          <span class="fo-icon-card__title">Solo developers</span>
+          <span class="fo-icon-card__desc">Stop re-explaining your project on every feature. Start from something that already worked for 60 other people.</span>
+        </span>
+      </article>
+      <article class="fo-icon-card fo-reveal" data-delay="1">
+        <svg class="fo-icon-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M17 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M2 20c0-3.3 3.1-5 7-5s7 1.7 7 5 M17 15c3.3.3 5 2 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="fo-icon-card__body">
+          <span class="fo-icon-card__title">Product teams</span>
+          <span class="fo-icon-card__desc">Designer, PM and engineer look at the same living prototype. The prototype is the handoff document.</span>
+        </span>
+      </article>
+      <article class="fo-icon-card fo-reveal" data-delay="2">
+        <svg class="fo-icon-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z M3 7l3-4h12l3 4 M8 12h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="fo-icon-card__body">
+          <span class="fo-icon-card__title">Agencies</span>
+          <span class="fo-icon-card__desc">Build a feature once, ship it to ten clients — each in their own stack, without rewriting the spec.</span>
+        </span>
+      </article>
+      <article class="fo-icon-card fo-reveal" data-delay="3">
+        <svg class="fo-icon-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4z M13 5h7v7h-7z M4 14h7v5H4z M13 14h7v5h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="fo-icon-card__body">
+          <span class="fo-icon-card__title">Platform teams</span>
+          <span class="fo-icon-card__desc">Publish approved internal blueprints so every squad builds auth, uploads and audit logs the same way.</span>
+        </span>
+      </article>
+    </div>
+
+    <div class="fo-center fo-reveal">
+      <a class="fo-btn fo-btn--primary" href="#cta">
+        <span class="fo-btn__label">Start free</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 10 · YOUR STACK ══════════════ -->
+<section class="fo-section fo-section--sky" id="stack" aria-labelledby="stack-title">
+  <div class="fo-container">
+    <header class="fo-section-head fo-reveal">
+      <p class="fo-eyebrow">09 · Compatibility</p>
+      <h2 class="fo-display-m" id="stack-title">One file. <span class="fo-accent">Any stack.</span></h2>
+      <p class="fo-lead">The file never says “Prisma”. It says what to build, then how to build it in whatever you already use.</p>
+    </header>
+
+    <div class="fo-tabs fo-reveal" data-tabs>
+      <div class="fo-tabs__list" role="tablist" aria-label="Choose a stack">
+        <button class="fo-tabs__tab" role="tab" id="t-next" aria-controls="p-next" aria-selected="true">Next.js</button>
+        <button class="fo-tabs__tab" role="tab" id="t-vite" aria-controls="p-vite" aria-selected="false" tabindex="-1">Vite</button>
+        <button class="fo-tabs__tab" role="tab" id="t-nuxt" aria-controls="p-nuxt" aria-selected="false" tabindex="-1">Nuxt</button>
+        <button class="fo-tabs__tab" role="tab" id="t-exp"  aria-controls="p-exp"  aria-selected="false" tabindex="-1">Express</button>
+        <button class="fo-tabs__tab" role="tab" id="t-nest" aria-controls="p-nest" aria-selected="false" tabindex="-1">NestJS</button>
+        <button class="fo-tabs__tab" role="tab" id="t-else" aria-controls="p-else" aria-selected="false" tabindex="-1">Something else</button>
+      </div>
+
+      <div class="fo-tabs__panel" role="tabpanel" id="p-next" aria-labelledby="t-next">
+        <p class="fo-mono fo-tabs__head">Add a Payment table with these fields:</p>
+        <p class="fo-mono fo-tabs__fields">id · orderId · amount · status · createdAt</p>
+        <table class="fo-map"><thead><tr><th>If this project uses</th><th>Do this</th></tr></thead><tbody>
+          <tr><td>Prisma</td><td><code>schema.prisma</code> → <code>prisma migrate dev</code></td></tr>
+          <tr><td>Drizzle</td><td>schema file → <code>drizzle-kit generate</code></td></tr>
+          <tr><td>TypeORM</td><td>entity class → generate a migration</td></tr>
+          <tr><td>Mongoose</td><td>schema and model file</td></tr>
+          <tr><td>Raw SQL</td><td>a migration in the existing folder</td></tr>
+        </tbody></table>
+        <p class="fo-small fo-muted">Routes go in <code>app/api/**/route.ts</code>. Components follow whatever <code>components/</code> convention it finds.</p>
+      </div>
+
+      <div class="fo-tabs__panel" role="tabpanel" id="p-vite" aria-labelledby="t-vite" hidden>
+        <p class="fo-mono fo-tabs__head">Same feature. Same file. Different mapping row.</p>
+        <table class="fo-map"><thead><tr><th>Detected</th><th>What the agent does</th></tr></thead><tbody>
+          <tr><td>Vite + React</td><td>Routes handled by your router; API calls to your own backend</td></tr>
+          <tr><td>Drizzle</td><td>schema file → <code>drizzle-kit generate</code></td></tr>
+          <tr><td>Public env prefix</td><td><code>VITE_</code></td></tr>
+          <tr><td>Styling</td><td>Whatever <code>tailwind.config</code> or CSS modules it finds</td></tr>
+        </tbody></table>
+        <p class="fo-small fo-muted">The file does not assume a server. If none exists it says so and asks before inventing one.</p>
+      </div>
+
+      <div class="fo-tabs__panel" role="tabpanel" id="p-nuxt" aria-labelledby="t-nuxt" hidden>
+        <p class="fo-mono fo-tabs__head">Same feature. Same file. Different mapping row.</p>
+        <table class="fo-map"><thead><tr><th>Detected</th><th>What the agent does</th></tr></thead><tbody>
+          <tr><td>Nuxt 3</td><td>API routes in <code>server/api/</code></td></tr>
+          <tr><td>Prisma</td><td><code>schema.prisma</code> → <code>prisma migrate dev</code></td></tr>
+          <tr><td>Components</td><td>Auto-imported from <code>components/</code></td></tr>
+          <tr><td>Public env prefix</td><td><code>NUXT_PUBLIC_</code></td></tr>
+        </tbody></table>
+        <p class="fo-small fo-muted">Vue single-file components, not JSX. The component tree in the file is framework-neutral.</p>
+      </div>
+
+      <div class="fo-tabs__panel" role="tabpanel" id="p-exp" aria-labelledby="t-exp" hidden>
+        <p class="fo-mono fo-tabs__head">Backend only? The UI sections are skipped.</p>
+        <table class="fo-map"><thead><tr><th>Detected</th><th>What the agent does</th></tr></thead><tbody>
+          <tr><td>Express</td><td>A router module, mounted where the others are</td></tr>
+          <tr><td>Mongoose</td><td>schema and model file</td></tr>
+          <tr><td>Validation</td><td>Whatever it finds — Zod, Joi, or manual checks</td></tr>
+          <tr><td>No frontend</td><td>Sections 7 and 8 are reported as not applicable</td></tr>
+        </tbody></table>
+        <p class="fo-small fo-muted">The agent says which sections it skipped and why. It does not silently drop them.</p>
+      </div>
+
+      <div class="fo-tabs__panel" role="tabpanel" id="p-nest" aria-labelledby="t-nest" hidden>
+        <p class="fo-mono fo-tabs__head">Same feature. Same file. Different mapping row.</p>
+        <table class="fo-map"><thead><tr><th>Detected</th><th>What the agent does</th></tr></thead><tbody>
+          <tr><td>NestJS</td><td>Module, controller and service, following the existing pattern</td></tr>
+          <tr><td>TypeORM</td><td>entity class → generate a migration</td></tr>
+          <tr><td>Validation</td><td><code>class-validator</code> DTOs if present</td></tr>
+          <tr><td>Raw SQL</td><td>a migration in the existing folder</td></tr>
+        </tbody></table>
+        <p class="fo-small fo-muted">Decorator conventions are read from the existing modules, not assumed.</p>
+      </div>
+
+      <div class="fo-tabs__panel" role="tabpanel" id="p-else" aria-labelledby="t-else" hidden>
+        <p class="fo-mono fo-tabs__head">Not on the list? This is the fallback, verbatim:</p>
+        <div class="fo-terminal">
+          <div class="fo-terminal__bar">AI_Implementation.md · §1 fallback</div>
+          <pre class="fo-terminal__body">No mapping row matches this project.
+
+<span class="fo-terminal__prompt">→</span> Inspect the project yourself and confirm:
+  framework, router style, ORM, database,
+  styling system, and folder convention.
+
+<span class="fo-terminal__prompt">→</span> Then follow whatever convention this
+  project already uses. Do not introduce a
+  new pattern.
+
+<span class="fo-terminal__prompt">→</span> Tell the user what you found and what
+  you assumed.</pre>
+        </div>
+        <p class="fo-small fo-muted">It still works. It is just less precise, and it says so rather than pretending.</p>
+      </div>
+    </div>
+
+    <p class="fo-mono fo-stacklist fo-reveal">Prisma · Drizzle · TypeORM · Mongoose · raw SQL · Tailwind · CSS Modules · styled-components · Zod · Yup · Joi · npm · pnpm · yarn · bun</p>
+
+    <p class="fo-small fo-center-text fo-reveal">
+      Something not listed? It still works — the file tells your AI to follow whatever your project already does.
+      <a class="fo-btn fo-btn--ghost" href="#thefile">See all mappings</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════ 11 · BLUEPRINTS ══════════════ -->
+<section class="fo-section fo-section--sand" id="blueprints" aria-labelledby="bp-title">
+  <div class="fo-container">
+    <header class="fo-section-head fo-reveal">
+      <p class="fo-eyebrow">10 · Evidence</p>
+      <h2 class="fo-display-m" id="bp-title">Real features. <span class="fo-accent">Real numbers.</span></h2>
+    </header>
+
+    <div class="fo-deck" data-carousel="deck" aria-roledescription="carousel" aria-label="Featured blueprints">
+      <div class="fo-deck__viewport">
+        <ul class="fo-deck__track" data-track>
+          <li class="fo-deck__slide"><article class="fo-blueprint-card">
+            <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Payments</span><span class="fo-blueprint-card__meta">v7</span></div>
+            <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#">Razorpay checkout</a></h3>
+            <p class="fo-small fo-muted">Card and UPI, webhook confirmation, retry-safe.</p>
+            <p class="fo-blueprint-card__rate"><span class="fo-mono">94%</span> worked · <span class="fo-mono">61</span> projects</p>
+            <div class="fo-blueprint-card__bar"><span style="--pct:94%"></span></div>
+          </article></li>
+          <li class="fo-deck__slide"><article class="fo-blueprint-card">
+            <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Auth</span><span class="fo-blueprint-card__meta">v12</span></div>
+            <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#">Login + OTP</a></h3>
+            <p class="fo-small fo-muted">Email, phone and magic link, with rate limiting.</p>
+            <p class="fo-blueprint-card__rate"><span class="fo-mono">97%</span> worked · <span class="fo-mono">340</span> projects</p>
+            <div class="fo-blueprint-card__bar"><span style="--pct:97%"></span></div>
+          </article></li>
+          <li class="fo-deck__slide"><article class="fo-blueprint-card">
+            <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Admin</span><span class="fo-blueprint-card__meta">v4</span></div>
+            <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#">Admin table with filters</a></h3>
+            <p class="fo-small fo-muted">Server-side sort, filter and pagination.</p>
+            <p class="fo-blueprint-card__rate"><span class="fo-mono">92%</span> worked · <span class="fo-mono">128</span> projects</p>
+            <div class="fo-blueprint-card__bar"><span style="--pct:92%"></span></div>
+          </article></li>
+          <li class="fo-deck__slide"><article class="fo-blueprint-card">
+            <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Uploads</span><span class="fo-blueprint-card__meta">v5</span></div>
+            <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#">File upload to S3</a></h3>
+            <p class="fo-small fo-muted">Presigned URLs, progress, virus-scan hook.</p>
+            <p class="fo-blueprint-card__rate"><span class="fo-mono">90%</span> worked · <span class="fo-mono">96</span> projects</p>
+            <div class="fo-blueprint-card__bar"><span style="--pct:90%"></span></div>
+          </article></li>
+          <li class="fo-deck__slide"><article class="fo-blueprint-card">
+            <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Billing</span><span class="fo-blueprint-card__meta">v9</span></div>
+            <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#">Stripe subscriptions</a></h3>
+            <p class="fo-small fo-muted">Plans, trials, webhooks, and the cancel flow.</p>
+            <p class="fo-blueprint-card__rate"><span class="fo-mono">93%</span> worked · <span class="fo-mono">214</span> projects</p>
+            <div class="fo-blueprint-card__bar"><span style="--pct:93%"></span></div>
+          </article></li>
+          <li class="fo-deck__slide"><article class="fo-blueprint-card">
+            <div class="fo-blueprint-card__head"><span class="fo-chip fo-chip--stack">Comms</span><span class="fo-blueprint-card__meta">v3</span></div>
+            <h3 class="fo-title"><a class="fo-blueprint-card__link" href="#">Notification centre</a></h3>
+            <p class="fo-small fo-muted">In-app, email and digest, with read state.</p>
+            <p class="fo-blueprint-card__rate"><span class="fo-mono">89%</span> worked · <span class="fo-mono">74</span> projects</p>
+            <div class="fo-blueprint-card__bar"><span style="--pct:89%"></span></div>
+          </article></li>
+        </ul>
+      </div>
+      <div class="fo-deck__controls">
+        <button class="fo-carousel__arrow" type="button" data-prev aria-label="Previous blueprints"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="fo-carousel__dots" data-dots></div>
+        <button class="fo-carousel__arrow" type="button" data-next aria-label="Next blueprints"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <p class="fo-small fo-muted fo-center-text fo-reveal fo-note">Every percentage is people answering “did it work?” after they ran it. Not downloads. Not stars.</p>
+
+    <div class="fo-center fo-reveal">
+      <a class="fo-btn fo-btn--secondary" href="#cta">
+        <span class="fo-btn__label">Browse all 200</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 12 · ECONOMICS ══════════════ -->
+<section class="fo-section" id="economics" aria-labelledby="econ-title">
+  <div class="fo-container">
+    <header class="fo-section-head fo-reveal">
+      <p class="fo-eyebrow">11 · Economics</p>
+      <h2 class="fo-display-m" id="econ-title">What one feature <span class="fo-accent">costs.</span></h2>
+    </header>
+
+    <div class="fo-split fo-econ">
+      <div class="fo-notch-card fo-notch-card--sky fo-econ__figure fo-reveal">
+        <p class="fo-display-xl fo-mono fo-econ__num">$0.27</p>
+        <p class="fo-lead fo-econ__cap">in AI, for one brand-new feature, start to finish</p>
+        <p class="fo-small fo-muted">A feature reused from the library: about <span class="fo-mono">$0.04</span></p>
+      </div>
+
+      <div class="fo-reveal" data-delay="1">
+        <p class="fo-eyebrow">Where it goes</p>
+        <table class="fo-cost">
+          <tbody>
+            <tr><td>Understand the document</td><td class="num">$0.04</td></tr>
+            <tr><td>Thirty edits in the studio</td><td class="num">$0.22</td></tr>
+            <tr><td>Generate the file</td><td class="num">$0.01</td></tr>
+            <tr class="sep"><td>Reused from the library</td><td class="num">$0.04</td></tr>
+            <tr class="amber"><td>Reading your codebase<br><span class="fo-fine">your AI does that, on your own bill</span></td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+        <p class="fo-lead fo-mt">Ten features a month is about <span class="fo-mono">$2.70</span>. That is why the paid plan is <span class="fo-mono">$29</span> and the free tier can exist.</p>
+        <p class="fo-fine">Estimates from published model prices. Your own AI’s cost of running the file is separate and depends on your plan.</p>
+        <a class="fo-btn fo-btn--primary fo-mt" href="#cta">
+          <span class="fo-btn__label">See pricing</span>
+          <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 13 · PRIVACY (dark) ══════════════ -->
+<section class="fo-section fo-section--dark" id="privacy" aria-labelledby="privacy-title">
+  <div class="fo-container">
+    <header class="fo-section-head fo-section-head--center fo-reveal">
+      <p class="fo-eyebrow fo-eyebrow--dark">12 · Privacy</p>
+      <h2 class="fo-display-m" id="privacy-title">We never see <span class="fo-accent fo-accent--dark">your code.</span></h2>
+      <p class="fo-lead fo-lead--dark">No scanner. No GitHub integration. No repository access. No token to grant. There is nothing to connect.</p>
+    </header>
+
+    <figure class="fo-boundary fo-reveal" data-delay="1">
+      <svg viewBox="0 0 760 190" role="img" aria-label="FeatureOS on the left holds the library, studio and file generator. A dashed line separates it from your machine on the right, which holds your AI and your repository. One markdown file crosses the line, left to right.">
+        <rect x="8" y="30" width="320" height="94" rx="12" fill="rgba(22,104,227,.14)" stroke="#7FB2F5" stroke-width="1.6"/>
+        <text x="168" y="66" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">FeatureOS</text>
+        <text x="168" y="90" text-anchor="middle" fill="rgba(255,255,255,.66)" font-size="13">library · studio · file generator</text>
+        <text x="168" y="110" text-anchor="middle" fill="rgba(255,255,255,.45)" font-size="12">our servers</text>
+
+        <line x1="380" y1="8" x2="380" y2="182" stroke="rgba(255,255,255,.30)" stroke-width="1.6" stroke-dasharray="6 6"/>
+
+        <rect x="432" y="30" width="320" height="94" rx="12" fill="rgba(232,150,17,.14)" stroke="#F0B45E" stroke-width="1.6"/>
+        <text x="592" y="66" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="700">Your machine</text>
+        <text x="592" y="90" text-anchor="middle" fill="rgba(255,255,255,.66)" font-size="13">your AI · your repository</text>
+        <text x="592" y="110" text-anchor="middle" fill="rgba(255,255,255,.45)" font-size="12">we never see any of this</text>
+
+        <path d="M330 152 H600" stroke="#7FB2F5" stroke-width="1.8" fill="none" marker-end="url(#bArrow)"/>
+        <defs><marker id="bArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7FB2F5"/></marker></defs>
+        <rect x="392" y="138" width="120" height="26" rx="6" fill="#111820"/>
+        <text x="452" y="156" text-anchor="middle" fill="#7FB2F5" font-size="12.5" font-family="'IBM Plex Mono', monospace">one .md file</text>
+      </svg>
+    </figure>
+
+    <p class="fo-lead fo-lead--dark fo-center-text fo-file-note fo-reveal" data-delay="2">
+      You download a text file. Everything after that happens on your machine, with your AI, under your account.
+    </p>
+
+    <div class="fo-center fo-reveal" data-delay="3">
+      <a class="fo-btn fo-btn--light" href="#">
+        <span class="fo-btn__label">Read the privacy note</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 14 · CREDIBILITY / FINAL CTA ══════════════ -->
+<section class="fo-section fo-section--sand" id="cta" aria-labelledby="cta-title">
+  <div class="fo-container">
+    <div class="fo-grid fo-grid--4 fo-stats">
+      <div class="fo-stat fo-reveal"><span class="fo-stat__num" data-count-to="200">200</span><p class="fo-stat__label">ready-made features</p></div>
+      <div class="fo-stat fo-reveal" data-delay="1"><span class="fo-stat__num" data-count-to="12400">12,400</span><p class="fo-stat__label">files run in real projects</p></div>
+      <div class="fo-stat fo-reveal" data-delay="2"><span class="fo-stat__num" data-count-to="94">94</span><span class="fo-stat__suffix">%</span><p class="fo-stat__label">built clean on the first run</p></div>
+      <div class="fo-stat fo-reveal" data-delay="3"><span class="fo-stat__num" data-count-to="5">5</span><p class="fo-stat__label">framework families mapped</p></div>
+    </div>
+
+    <div class="fo-notch-card fo-final fo-reveal">
+      <h2 class="fo-display-m" id="cta-title">See a real one <span class="fo-accent">before you sign up.</span></h2>
+      <p class="fo-lead">No email needed to read an example file or browse the library.</p>
+      <div class="fo-final__actions">
+        <a class="fo-btn fo-btn--primary fo-btn--raised" href="#">
+          <span class="fo-btn__label">Start free</span>
+          <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+        <button class="fo-btn fo-btn--ghost" type="button" data-modal-open="file-modal">Read an example file first</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ 15 · FOOTER ══════════════ -->
+<footer class="fo-footer">
+  <div class="fo-container">
+    <div class="fo-footer__top">
+      <div class="fo-footer__brand">
+        <a class="fo-logo fo-logo--rev" href="/" aria-label="FeatureOS — home">
+          <svg class="fo-logo__mark" viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M8.5 9.5h11M8.5 14h7M8.5 18.5h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="fo-logo__word">FeatureOS</span>
+        </a>
+        <p class="fo-small">Design a feature once. Run it anywhere.</p>
+        <a class="fo-btn fo-btn--primary" href="#cta">
+          <span class="fo-btn__label">Start free</span>
+          <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+
+      <nav class="fo-footer__col" aria-label="Product">
+        <h3>Product</h3>
+        <a href="#studio">The Studio</a><a href="#thefile">The File</a><a href="#economics">Pricing</a><a href="#stack">Supported stacks</a>
+      </nav>
+      <nav class="fo-footer__col" aria-label="Library">
+        <h3>Library</h3>
+        <a href="#blueprints">Auth</a><a href="#blueprints">Payments</a><a href="#blueprints">Dashboards</a><a href="#blueprints">CRUD</a><a href="#blueprints">Uploads</a><a href="#blueprints">Browse all 200</a>
+      </nav>
+      <nav class="fo-footer__col" aria-label="Resources">
+        <h3>Resources</h3>
+        <a href="#">Docs</a><a href="#" data-modal-open="file-modal">Example file</a><a href="#">Changelog</a><a href="#">Status</a>
+      </nav>
+      <nav class="fo-footer__col" aria-label="Company">
+        <h3>Company</h3>
+        <a href="#">About</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Contact</a>
+      </nav>
+    </div>
+
+    <div class="fo-footer__bottom">
+      <p class="fo-fine">© 2026 FeatureOS · <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Security</a></p>
+      <p class="fo-fine fo-footer__pledge">FeatureOS never reads or connects to your code.</p>
+      <div class="fo-footer__social">
+        <a href="#" aria-label="FeatureOS on X"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <a href="#" aria-label="FeatureOS on GitHub"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="FeatureOS on LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4.5 9h3v10h-3zM6 4.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h2.9v1.4c.5-.9 1.6-1.7 3.2-1.7 2.6 0 3.4 1.6 3.4 4.2V19h-3v-5.3c0-1.3-.5-2.1-1.7-2.1-1 0-1.6.7-1.8 1.4-.1.2-.1.6-.1.9V19h-3z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="fo-scrim" data-scrim hidden></div>
+<div class="fo-modal" id="file-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="fo-modal__dialog">
+    <div class="fo-modal__head">
+      <h2 class="fo-title" id="modal-title">AI_Implementation.md — Razorpay checkout</h2>
+      <button class="fo-modal__close" type="button" data-modal-close aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="fo-modal__body">
+      <pre class="fo-modal__file"><span class="fo-sec">## 0. How to use this file</span>
+
+You are a coding agent working inside a project you have not seen before.
+This file describes a feature completely, but it does <strong>not</strong> know this project.
+Your job is to find out how this project works, then fit the feature into it.
+
+<span class="fo-cmt">Do these in order. Do not skip step 1.</span>
+
+  1. Read this whole file.
+  2. Do the analysis in section 1. Write no code yet.
+  3. Tell the user what you found, in a short list.
+  4. Build the feature using sections 3 to 12.
+  5. Run the checks in section 13 and report the result.
+
+<span class="fo-sec">## 1. Analyse the project first</span>
+
+| Find out            | Where to look                            |
+|---------------------|------------------------------------------|
+| Framework           | package.json dependencies                |
+| Language            | Is there a tsconfig.json? Is strict on?  |
+| Package manager     | Which lockfile exists                    |
+| Routing style       | app/ folder, pages/, or a server file    |
+| Database and ORM    | schema.prisma, drizzle.config, entities  |
+| Styling             | tailwind.config, CSS modules, plain CSS  |
+| Existing components | components/ui, components, src/components|
+| Auth                | next-auth, Clerk, or a custom helper      |
+
+<span class="fo-cmt">Then stop and tell the user what you found.</span>
+
+<span class="fo-sec">## 3. Do not touch</span>
+
+- The auth setup and session helper
+- Any middleware file
+- Existing database migrations
+- The root layout or app shell
+- The real .env file
+
+<span class="fo-sec">## 5. Data</span>
+
+| Field   | Type    | Notes                                     |
+|---------|---------|-------------------------------------------|
+| id      | string  | Use this project's ID style               |
+| orderId | string  | Links to the existing order               |
+| amount  | integer | In the smallest unit. Never a float.      |
+| status  | enum    | CREATED · AUTHORIZED · CAPTURED · FAILED  |
+
+<span class="fo-cmt">How to add it</span>
+
+| If this project uses | Do this                                    |
+|----------------------|--------------------------------------------|
+| Prisma               | Add the model, then prisma migrate dev     |
+| Drizzle              | Add the table, then drizzle-kit generate   |
+| TypeORM              | Create an entity, then generate a migration|
+| Mongoose             | Create a schema and model file             |
+| Raw SQL              | Add a migration to the existing folder     |
+
+<span class="fo-sec">## 11. Security</span>
+
+- Secrets are server only. Never import them into browser code.
+- Verify the payment signature on the server.
+- Verify the webhook signature against the raw body, before parsing.
+- Compare signatures with a timing-safe comparison, not ===.
+- Never take the amount from the browser. Read it from the database.
+
+<span class="fo-sec">## 13. Check your work</span>
+
+Run this project's own commands, then check by hand:
+
+  [ ] The checkout screen loads for a signed-in user
+  [ ] Loading someone else's order returns 403
+  [ ] A simulated webhook moves the payment to CAPTURED
+  [ ] Sending the same webhook twice changes nothing
+  [ ] Nothing from section 3 was modified</pre>
+    </div>
+    <div class="fo-modal__foot">
+      <p class="fo-fine">This is a shortened preview. A real file is 290–440 lines.</p>
+      <a class="fo-btn fo-btn--primary" href="#cta">
+        <span class="fo-btn__label">Start free</span>
+        <span class="fo-btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

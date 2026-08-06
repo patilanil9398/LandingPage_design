@@ -1,0 +1,30 @@
+
+  VITE v5.4.21  ready in 519 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+5:38:51 pm [vite] hmr update /src/styles.css
+5:40:31 pm [vite] hmr update /src/styles.css
+5:40:38 pm [vite] hmr update /src/components/Sections.jsx
+5:41:29 pm [vite] hmr update /src/styles.css
+5:48:26 pm [vite] hmr update /src/components/Header.jsx, /src/components/FileModal.jsx, /src/components/Footer.jsx, /src/components/Sections.jsx
+5:49:22 pm [vite] hmr update /src/styles.css
+5:49:30 pm [vite] hmr update /src/styles.css
+5:49:37 pm [vite] hmr update /src/styles.css
+5:49:58 pm [vite] hmr update /src/components/ui.jsx
+5:50:56 pm [vite] hmr update /src/components/Header.jsx
+5:51:03 pm [vite] hmr update /src/components/Header.jsx
+5:51:11 pm [vite] hmr update /src/components/Header.jsx
+5:51:21 pm [vite] hmr update /src/components/Header.jsx
+5:51:30 pm [vite] hmr update /src/components/Sections.jsx
+5:51:41 pm [vite] hmr update /src/components/Sections.jsx
+5:51:50 pm [vite] hmr update /src/components/Sections.jsx
+5:51:59 pm [vite] hmr update /src/components/Sections.jsx
+5:52:09 pm [vite] hmr update /src/components/Sections.jsx
+5:52:25 pm [vite] hmr update /src/components/Sections.jsx
+5:52:25 pm [vite] hmr invalidate /src/components/Sections.jsx Could not Fast Refresh (export removed)
+5:52:25 pm [vite] hmr update /src/App.jsx
+5:52:38 pm [vite] hmr update /src/components/Sections.jsx
+5:52:50 pm [vite] hmr update /src/App.jsx
+5:54:20 pm [vite] hmr update /src/styles.css
